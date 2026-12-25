@@ -1,0 +1,136 @@
+\input{style}
+\begin{document}
+\color{ink}
+\headline{Algebraic norm-like functions and\\a conjecture of Flanders}
+
+\textbf{Abstract.} In 1953 Harley Flanders asked whether a multiplicative function on a finite extension of fields is the norm if it has the correct values on scalars and satisfies a polynomial equation in coordinates. Absolute value gives a counterexample in degree two. Over any infinite base field, we prove that the precise ambiguity is a finite-image character trivial on scalars. We determine the entire ideal of polynomial relations and recover uniqueness for an irreducible relation.
+
+\section{What can a polynomial equation detect?}
+Let $K/k$ be a field extension of degree $n<\infty$, with $k$ infinite. Write $N(x)=\Nrm(x)$ for the determinant of multiplication by $x$. In coordinates on $K$, this is a homogeneous polynomial of degree $n$. Flanders calls $f:K\to k$ \emph{norm-like} if
+\begin{equation}\label{eq:two}
+ f(xy)=f(x)f(y) \quad (x,y\in K), \qquad f(a)=a^n \quad (a\in k).
+\end{equation}
+His Theorem 3 shows that a polynomial function satisfying \eqref{eq:two} must be $N$. In \S4 he asks whether the conclusion still holds for an \emph{algebraic function}. His Definition 3 requires a basis of $K/k$ and a nonzero $F\in k[T,X_1,\ldots,X_n]$ such that
+\begin{equation}\label{eq:graph}
+                  F(f(x),x_1,\ldots,x_n)=0 \qquad (x\in K),
+\end{equation}
+where $x_i$ are the coordinates of $x$. The polynomial may be reducible. An invertible linear substitution transports this condition to any other basis.
+
+\begin{proposition}\label{prop:no}
+The conjecture in \cite[\S4, pp.~112--113]{F53} is false.
+\end{proposition}
+\begin{proof}
+Take $K=\Q(\sqrt{2})$ over $k=\Q$. For $x=a+b\sqrt{2}$ set
+\[
+        N(x)=a^2-2b^2,\qquad f(x)=|a^2-2b^2|.
+\]
+Both the norm and absolute value are multiplicative. For $a\in\Q$, $f(a)=a^2$. The nonzero polynomial $T^2-(X_1^2-2X_2^2)^2$ vanishes on the graph, yet $f(\sqrt{2})=2$ and $N(\sqrt{2})=-2$.
+\end{proof}
+
+\noindent\includegraphics[width=\linewidth]{tmp/pdfs/example.pdf}
+{\small\textbf{Figure 1.} The slice $b=1$, drawn over the reals to show both branches. Rational inputs suffice for the counterexample.}
+
+\newpage
+\section{From a polynomial relation to a rational function}
+Fix a basis. We write $X$ for a column of $n$ variables and $uX$ for its image by the matrix of multiplication by $u\in K$. Let $\mathbf e$ be the coordinate column of $1\in K$. We use repeatedly that a polynomial vanishing on $K^\times$ in these coordinates is zero. Indeed this set contains $(k^\times)^n$, and the one-variable root bound applies successively in each coordinate.
+
+By \eqref{eq:two}, $f(0)=0$ and $f(u)f(u^{-1})=1$ for $u\in K^\times$. We now extract one positive power of $f$ from \eqref{eq:graph} without making any regularity assumption about the choice of roots.
+
+\begin{lemma}\label{lem:power}
+There exist $m\ge 1$ and a nonzero rational function $R\in k(X)$ such that
+\[
+                    R(uX)=f(u)^m R(X) \qquad (u\in K^\times).
+\]
+\end{lemma}
+\begin{proof}
+Among all nonzero polynomial relations on the graph over $K^\times$ choose
+\[
+                         \sum_{i\in S} A_i(X) f(X)^i=0
+\]
+with the fewest nonzero coefficients $A_i\in k[X]$. Here the equality means evaluation at each $x\in K^\times$. The set $S$ has at least two elements by density and nonvanishing of $f$.
+
+Fix $u\ne0$. Substituting $ux$ for $x$ gives another relation, with coefficients $A_i(uX)f(u)^i$. These two coefficient vectors are proportional over $k(X)$. Indeed, multiply the second relation by $A_j(X)$ and subtract the first multiplied by $A_j(uX)f(u)^j$. The $j$-term cancels. Minimality forces every remaining coefficient to vanish as a polynomial.
+
+For $i>j$ in $S$ take $R=A_j/A_i$ and $m=i-j$. The coefficient identity gives the assertion in $k(X)$. In particular, we did not divide by a function value at a possible zero of $A_i$.
+\end{proof}
+
+\begin{lemma}\label{lem:split}
+Write $R=P/Q$ in lowest terms. The two polynomials can be normalized separately to have value $1$ at $\mathbf e$. After this normalization each is multiplicative on $K^\times$, and
+\begin{equation}\label{eq:PQ}
+                        f(u)^m=P(u)/Q(u)\qquad(u\ne0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The identity $P(uX)Q(X)=f(u)^m P(X)Q(uX)$ and coprimality imply $P(X)\mid P(uX)$ and $Q(X)\mid Q(uX)$. Invertibility of the substitution preserves degree. Thus $P(uX)=c_uP(X)$ and $Q(uX)=d_uQ(X)$ with $c_u/d_u=f(u)^m$.
+
+If $P(\mathbf e)=0$, then $P(u)=0$ for every $u\ne0$, a contradiction. The same holds for $Q$. Dividing each polynomial by its value at $\mathbf e$ gives $P(u)=c_u$ and $Q(u)=d_u$, proving both claims.
+\end{proof}
+
+\newpage
+\section{Classification over every infinite field}
+
+\begin{theorem}\label{thm:class}
+A function $f:K\to k$ satisfies \eqref{eq:two} and \eqref{eq:graph} if and only if $f(0)=0$ and
+\[
+        f(x)=N(x)\,\chi(xk^\times)\quad(x\ne0)
+\]
+for a group homomorphism $\chi:K^\times/k^\times\to k^\times$ with finite image. If this image has size $s$, the ideal of all polynomial relations on the graph is
+\begin{equation}\label{eq:ideal}
+       \big(T^s-N(X)^s\big)
+       =\left(\prod_{\zeta\in\operatorname{im}\chi}(T-\zeta N(X))\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Take $P,Q$ as in Lemma~\ref{lem:split}. Any one of these normalized polynomials $B$ is homogeneous. In fact $B(aX)=B(a\mathbf e)B(X)$ for all $a\in k^\times$. Comparison of homogeneous parts would force $a^d=a^{d'}$ for every such $a$ if two distinct degrees $d,d'$ occurred. This is impossible over an infinite field.
+
+Let $d=\deg B$, and let $M(X)$ denote the multiplication matrix. Put $Y(X)=\operatorname{adj}(M(X))\mathbf e$. Then $xY(x)=N(x)\mathbf e$ in field coordinates. For $x\ne0$, $Y(x)\ne0$, so multiplicativity and homogeneity give
+\[
+             B(x)B(Y(x))=B(N(x)\mathbf e)=N(x)^d.
+\]
+By density this is a polynomial identity. In particular $B\mid N^d$.
+
+The general norm polynomial is a power of a single irreducible over $k$ \cite[Theorem 2]{F53}, \cite[Theorem 2]{F55}. One way to see the point about inseparability is to triangularize the commuting multiplication matrices over an algebraic closure of $k$. Each diagonal position gives a $k$-embedding $K\to\bar k$ since diagonal entries of triangular matrices respect sums and products. The linear forms of these embeddings take value $1$ at $\mathbf e$. The automorphisms of $\bar k/k$ act transitively on the embeddings, including for inseparable extensions by uniqueness of extension through a purely inseparable field. Thus a $k$-factor has the same multiplicity on every distinct linear form. Two nonassociate irreducible $k$-factors cannot occur, since powers of the two normalized factors would then coincide.
+
+Write $N=D^h$ with $D$ irreducible and $D(\mathbf e)=1$. Unique factorization and the normalization give $P=D^a$, $Q=D^b$ with $a,b\ge0$. Applying \eqref{eq:PQ} on scalars shows $(a-b)\deg D=nm$, so $a-b=hm$. Thus $f^m=N^m$ on $K^\times$. The quotient $f/N$ is trivial on $k^\times$ and takes values among the finitely many roots of $T^m-1$.
+
+Conversely a finite-image character gives \eqref{eq:two} and the displayed relation in \eqref{eq:ideal}, since its $s$ distinct values exhaust the roots of $T^s-1$. Its kernel in $K^\times$ is Zariski dense. Otherwise finitely many multiplicative translates of a proper polynomial zero set would cover $K^\times$, contradicting density by taking the product of their defining polynomials. Each coset is therefore dense. On the coset with value $\zeta$, any relation $F$ has $F(\zeta N(x),x)=0$. This identity holds polynomially, so $T-\zeta N(X)$ divides $F$. The distinct prime factors all divide $F$, giving \eqref{eq:ideal}.
+\end{proof}
+
+\newpage
+\section{When does uniqueness hold?}
+
+\begin{corollary}
+A norm-like function satisfying one irreducible graph equation over $k$ equals $N$. More generally, if any nonzero graph equation has degree $r$ in $T$, the character has at most $r$ values.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:ideal}, every relation has at least $s$ distinct linear factors in $T$. An irreducible relation forces $s=1$. The character is then trivial.
+\end{proof}
+
+This explains the difference between Flanders' Theorem 3 and his conjecture. A polynomial formula $f(x)=A(x)$ supplies the irreducible relation $T-A(X)$. A general equation may allow different values on different dense subsets, as in Figure~1.
+
+\begin{corollary}\label{cor:field}
+For a fixed finite extension of infinite fields $K/k$, uniqueness in Flanders' conjecture holds precisely when, for every prime $\ell$ for which $k$ contains an element of order $\ell$,
+\[
+                            K^\times=k^\times(K^\times)^\ell .
+\]
+\end{corollary}
+\begin{proof}
+A nontrivial finite subgroup of $k^\times$ is cyclic. For any prime $\ell$ dividing its order it has a quotient of order $\ell$ and $k$ contains a primitive $\ell$th root of unity. Thus a nontrivial character as in Theorem~\ref{thm:class} gives a nonzero map from $K^\times/k^\times(K^\times)^\ell$ to a cyclic group of order $\ell$. Conversely, if this quotient is nonzero, take a nonzero linear functional on it over $\mathbb F_\ell$ and identify the additive group of $\mathbb F_\ell$ with the $\ell$th roots of unity in $k$. Theorem~\ref{thm:class} now gives a counterexample.
+\end{proof}
+
+\textbf{No sign change is necessary in the norm.} On $\Q(i)/\Q$, write $v_5$ for the exponent of $5$ in a nonzero rational number. The character $x\mapsto(-1)^{v_5(N(x))}$ is trivial on rational scalars and equals $-1$ at $2+i$. Thus the resulting function takes the value $-5$ where the norm equals $5$, even though the norm itself is positive away from zero.
+
+\textbf{Purely inseparable extensions.} In characteristic $p>0$, a finite purely inseparable extension has $K^{p^r}\subseteq k$ for some $r$. A character trivial on $k^\times$ would take values of $p$-power order, hence only the value $1$.
+
+\subsection*{Verification and sources}
+The accompanying Lean 4 file \texttt{Flanders.lean} proves Proposition~\ref{prop:no} as the negation of the universal statement, with an explicit multivariate polynomial and the determinant norm. The classification and corollaries are proved in this manuscript.
+
+\begingroup\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{2}
+\bibitem{F53} H.~Flanders, \href{https://msp.org/pjm/1953/3-1/pjm-v3-n1-p06-p.pdf\#page=11}{The norm function of an algebraic field extension}, Pacific J. Math. \textbf{3} (1953), 103--113. See also \href{https://msp.org/pjm/1953/3-1/pjm-v3-n1-p06-p.pdf\#page=7}{Definition 1 and Theorem 3}.
+\bibitem{F55} H.~Flanders, \href{https://msp.org/pjm/1955/5-4/pjm-v5-n4-p05-p.pdf}{The norm function of an algebraic field extension, II}, Pacific J. Math. \textbf{5} (1955), 519--528.
+\end{thebibliography}
+\endgroup
+\end{document}

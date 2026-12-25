@@ -1,0 +1,15 @@
+kind	query	observed_utc	reported	returned	incomplete
+code	"The norm function of an algebraic field extension" in:file	Fri, 25 Dec 2026 03:40:10 GMT	1	1	False
+repositories	"Norm-like" "Flanders" in:readme is:public	Fri, 25 Dec 2026 03:40:10 GMT	0	0	False
+code	"algebraic norm-like function" in:file	Fri, 25 Dec 2026 03:40:11 GMT	0	0	False
+code	"Flanders" "norm-like" "extension" extension:tex in:file	Fri, 25 Dec 2026 03:40:54 GMT	0	0	False
+issues	"norm-like" "Flanders" is:public	Fri, 25 Dec 2026 03:40:55 GMT	2	2	False
+code	"Harley Flanders" "field extension" in:file	Fri, 25 Dec 2026 03:40:55 GMT	2	2	False
+code	"10.2140/pjm.1953.3.103" in:file	Fri, 25 Dec 2026 03:46:15 GMT	1	1	False
+code	"Flanders" "norm-like" "extension" extension:lean in:file	Fri, 25 Dec 2026 03:46:16 GMT	0	0	False
+code	"Flanders" "norm-like" "1953" in:file	Fri, 25 Dec 2026 03:46:18 GMT	0	0	False
+repositories	"norm-like" "Flanders" extension in:readme is:public	Fri, 25 Dec 2026 03:46:18 GMT	0	0	False
+issues	"Flanders" "1953" "field norm" is:public	Fri, 25 Dec 2026 03:46:21 GMT	30325	100	False
+code	"Flanders" "algebraic norm" "norm function" in:file	Fri, 25 Dec 2026 03:46:22 GMT	0	0	False
+issues	in:title,body "Flanders" "norm-like function" is:public	Fri, 25 Dec 2026 03:54:01 GMT	0	0	False
+issues	in:title,body "Flanders" "norm function" "field extension" is:public	Fri, 25 Dec 2026 03:54:01 GMT	0	0	False
